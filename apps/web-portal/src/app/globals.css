@@ -1,0 +1,726 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  html,
+  body {
+    color-scheme: light only;
+    /* Warm pearl ivory base + subtle blurred Kim Tiền / guilloché pawn watermark */
+    background-color: #FAF8F3;
+    background-image:
+      url('/images/bg-pawn-watermark.svg'),
+      radial-gradient(ellipse 65% 45% at 15% 20%, rgba(212, 168, 67, 0.11) 0%, transparent 70%),
+      radial-gradient(ellipse 65% 45% at 85% 65%, rgba(197, 155, 39, 0.09) 0%, transparent 70%),
+      linear-gradient(180deg, #FAF8F3 0%, #F5EFE2 50%, #FAF8F3 100%);
+    background-size: 240px 240px, 100% 1100px, 100% 1100px, 100% 100%;
+    background-position: 0 0, 0 0, 0 400px, 0 0;
+    background-repeat: repeat, repeat-y, repeat-y, no-repeat;
+    color: #111827;
+    font-family: var(--font-sans), 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Prevent dark-mode OS bleed on inputs, selects, and surfaces */
+  input,
+  select,
+  textarea,
+  button {
+    color-scheme: light;
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  /* Custom clean chevron with guaranteed right clearance so text never collides with arrow */
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475467' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+    background-size: 1rem 1rem;
+    padding-right: 2.5rem;
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-sans), 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Crisp neutral inset outline for retail photography */
+.retail-photo {
+  outline: 1px solid rgba(16, 24, 40, 0.08);
+  outline-offset: -1px;
+}
+
+/* Unified Be Vietnam Pro + Tabular numerals for exact VND figures, interest rates, and SLA timers */
+.vnd-num,
+.tabular-nums,
+.font-mono {
+  font-family: var(--font-sans), 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* High-Priority Zalo & Hotline Conversion CTA Animations (60fps GPU transform/opacity only) */
+@keyframes cta-float-bounce {
+  0%,
+  72%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(0, -7px, 0);
+  }
+  34% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes cta-mobile-hop {
+  0%,
+  72%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(0, -3.5px, 0);
+  }
+  34% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes cta-phone-ring {
+  0%,
+  56%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  10% {
+    transform: rotate(-18deg) scale(1.12);
+  }
+  20% {
+    transform: rotate(16deg) scale(1.12);
+  }
+  30% {
+    transform: rotate(-15deg) scale(1.08);
+  }
+  40% {
+    transform: rotate(12deg) scale(1.05);
+  }
+  48% {
+    transform: rotate(-6deg) scale(1.02);
+  }
+}
+
+@keyframes cta-zalo-wiggle {
+  0%,
+  58%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  14% {
+    transform: rotate(-12deg) scale(1.1);
+  }
+  28% {
+    transform: rotate(12deg) scale(1.1);
+  }
+  42% {
+    transform: rotate(-8deg) scale(1.05);
+  }
+}
+
+@keyframes cta-pulse-ring {
+  /* Scale capped at 1.14 so the halo never paints beyond the right viewport gutter,
+     even on 2xl (1920px) where desktop CTA pills expand horizontally. */
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  75%,
+  100% {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+}
+
+.cta-bounce-zalo {
+  animation: cta-float-bounce 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+.cta-bounce-phone {
+  animation: cta-float-bounce 2.5s cubic-bezier(0.22, 1, 0.36, 1) 1.25s infinite;
+  will-change: transform;
+}
+
+.cta-hop-mobile-zalo {
+  animation: cta-mobile-hop 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+.cta-hop-mobile-phone {
+  animation: cta-mobile-hop 2.5s cubic-bezier(0.22, 1, 0.36, 1) 1.25s infinite;
+  will-change: transform;
+}
+
+.cta-bounce-zalo:hover,
+.cta-bounce-zalo:focus-visible,
+.cta-bounce-zalo:hover *,
+.cta-bounce-zalo:focus-visible *,
+.cta-bounce-phone:hover,
+.cta-bounce-phone:focus-visible,
+.cta-bounce-phone:hover *,
+.cta-bounce-phone:focus-visible *,
+.cta-hop-mobile-zalo:hover,
+.cta-hop-mobile-zalo:focus-visible,
+.cta-hop-mobile-zalo:hover *,
+.cta-hop-mobile-zalo:focus-visible *,
+.cta-hop-mobile-phone:hover,
+.cta-hop-mobile-phone:focus-visible,
+.cta-hop-mobile-phone:hover *,
+.cta-hop-mobile-phone:focus-visible * {
+  animation-play-state: paused;
+}
+
+.cta-phone-ring {
+  animation: cta-phone-ring 2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.cta-zalo-wiggle {
+  animation: cta-zalo-wiggle 2.3s ease-in-out 0.4s infinite;
+  transform-origin: center;
+}
+
+.cta-pulse-ring {
+  animation: cta-pulse-ring 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.cta-pulse-ring-delayed {
+  animation: cta-pulse-ring 2s cubic-bezier(0, 0, 0.2, 1) 1s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-bounce-zalo,
+  .cta-bounce-phone,
+  .cta-hop-mobile-zalo,
+  .cta-hop-mobile-phone,
+  .cta-phone-ring,
+  .cta-zalo-wiggle,
+  .cta-pulse-ring,
+  .cta-pulse-ring-delayed {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   DARK OBSIDIAN + CHAMPAGNE GOLD DESIGN SYSTEM
+   Cầm Đồ Thảo Ty — Giao diện Khách Hàng
+   ============================================================ */
+:root {
+  /* PRIMARY PALETTE — High-Contrast Obsidian + Deep Bronze-Gold + Warm Pearl Ivory */
+  --logo-ink: #111827;
+  --logo-sub: #334155;
+  --logo-accent: #C2342B;
+  --bank-navy: #8B5E00;
+  --bank-navy-deep: #141413;
+  --bank-navy-ink: #111827;
+  --bank-cobalt: #784F00;
+  --bank-sky: #FEF3C7;
+  --bank-red: #C2342B;
+  --bank-gold: #D4A843;
+  /* Translucent section veils so the body Kim Tiền / guilloché watermark shines through */
+  --bank-canvas: rgba(250, 248, 243, 0.32);
+  --bank-tint: rgba(180, 130, 20, 0.11);
+  --bank-line: #E2D9C5;
+  --bank-line-strong: #CBBBA0;
+  --bank-gold-ink: #FFE082;
+  --bank-hero-line: rgba(26, 26, 26, 0.06);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 4px 14px rgba(17, 24, 39, 0.06), 0 14px 34px -12px rgba(139, 94, 0, 0.12);
+  --shadow-lift: 0 6px 18px rgba(17, 24, 39, 0.10), 0 22px 48px -16px rgba(180, 130, 20, 0.24);
+  --shadow-btn: 0 2px 4px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-pop: 0 4px 12px -4px rgba(0, 0, 0, 0.15), 0 24px 56px -16px rgba(0, 0, 0, 0.25);
+
+  /* DARK SECTION PALETTE */
+  --cd-black: #1a1a1a;
+  --cd-charcoal: #2f2f2f;
+  --cd-gold: #8B5E00;
+  --cd-gold-bright: #FFE082;
+  --cd-gold-light: #F1E0AE;
+  --cd-gold-warm: #784F00;
+  --cd-cream: rgba(242, 234, 217, 0.45);
+  --cd-red: #C2342B;
+}
+
+/* 3D Frosted Glass & Beveled Elevation Card System */
+.bank-card {
+  position: relative;
+  background:
+    radial-gradient(110% 90% at 0% 0%, rgba(212, 168, 67, 0.08) 0%, transparent 55%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 251, 242, 0.88) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 168, 67, 0.34);
+  border-radius: 20px;
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.95) inset,
+    0 -2px 0 0 rgba(180, 130, 20, 0.11) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 10px 26px -6px rgba(17, 24, 39, 0.09),
+    0 22px 46px -14px rgba(139, 94, 0, 0.18);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease-out;
+}
+
+/* Dark 3D Glass Card for dark sections (Vì sao chọn 446, etc.) */
+.dark-glass-card {
+  position: relative;
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(212, 168, 67, 0.16) 0%, rgba(44, 39, 30, 0.88) 55%, rgba(24, 22, 18, 0.94) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 168, 67, 0.32);
+  border-radius: 20px;
+  box-shadow:
+    0 1px 0 0 rgba(255, 243, 176, 0.22) inset,
+    0 -2px 0 0 rgba(0, 0, 0, 0.5) inset,
+    0 14px 32px -8px rgba(0, 0, 0, 0.55),
+    0 0 26px -6px rgba(212, 168, 67, 0.14);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease-out;
+}
+
+.dark-glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 224, 130, 0.65);
+  box-shadow:
+    0 1px 0 0 rgba(255, 243, 176, 0.35) inset,
+    0 18px 40px -8px rgba(0, 0, 0, 0.65),
+    0 0 32px -4px rgba(229, 184, 75, 0.26);
+}
+
+/* Golden gradient text for display accents on dark hero */
+.bank-gradient-text {
+  background: linear-gradient(92deg, #FFF5C0 0%, #FFE082 48%, #E5B84B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(229, 184, 75, 0.22));
+}
+
+.bank-card-lift {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease-out;
+}
+
+.bank-card-lift:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 168, 67, 0.68);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 1) inset,
+    0 -2px 0 0 rgba(212, 168, 67, 0.22) inset,
+    0 0 0 2px rgba(212, 168, 67, 0.18),
+    0 16px 36px -8px rgba(17, 24, 39, 0.14),
+    0 28px 60px -12px rgba(180, 130, 20, 0.28);
+}
+
+.bank-tint-sq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--bank-tint);
+  color: var(--bank-navy);
+  flex-shrink: 0;
+}
+
+.bank-tint-sq.is-red {
+  background: rgba(194, 52, 43, 0.1);
+  color: #9E241C;
+}
+
+.bank-tint-sq.is-sky {
+  background: rgba(213, 179, 92, 0.12);
+  color: #b8962e;
+}
+
+.bank-tint-sq.is-gold {
+  background: rgba(245, 166, 35, 0.14);
+  color: #a16207;
+}
+
+.bank-stat {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--bank-navy-ink);
+  line-height: 1.1;
+}
+
+.bank-stat.on-dark,
+.bank-hero .bank-stat,
+.dark-section .bank-stat {
+  color: #ffffff;
+}
+
+.bank-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #8B5E00;
+}
+
+.bank-kicker::before {
+  content: '';
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #C2342B 0%, #D4A843 100%);
+}
+
+.bank-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out;
+}
+
+.bank-btn:active:not(:disabled) {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-xs);
+}
+
+.bank-btn-primary {
+  background: linear-gradient(180deg, #2d2a24 0%, #141310 100%);
+  color: #FFE082;
+  border: 1px solid rgba(212, 168, 67, 0.45);
+  box-shadow:
+    0 1px 0 rgba(255, 243, 176, 0.25) inset,
+    0 6px 16px -4px rgba(20, 19, 16, 0.35);
+}
+
+.bank-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.12);
+  border-color: rgba(255, 224, 130, 0.8);
+  box-shadow:
+    0 1px 0 rgba(255, 243, 176, 0.35) inset,
+    0 8px 22px -4px rgba(180, 130, 20, 0.35);
+  transform: translateY(-1.5px);
+}
+
+.bank-btn-accent {
+  background: linear-gradient(180deg, #C2342B 0%, #9E241C 100%);
+  background-color: #C2342B;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(194, 52, 43, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.bank-btn-accent:hover:not(:disabled) {
+  background: linear-gradient(180deg, #A62820 0%, #871D16 100%);
+  background-color: #A62820;
+  transform: translateY(-1.5px);
+}
+
+.bank-btn-ghost {
+  background: linear-gradient(180deg, #ffffff 0%, #faf6ec 100%);
+  border: 1px solid rgba(203, 187, 160, 0.9);
+  color: var(--bank-navy-ink);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 3px 8px rgba(17, 24, 39, 0.06);
+}
+
+.bank-btn-ghost:hover:not(:disabled) {
+  background: linear-gradient(135deg, #FFF3B0 0%, #E5B84B 100%);
+  border-color: #C89628;
+  color: #111827;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 6px 16px rgba(212, 168, 67, 0.32);
+  transform: translateY(-1px);
+}
+
+/* Hero band — dark charcoal with warm gold bottom glow */
+.bank-hero {
+  position: relative;
+  background:
+    radial-gradient(60% 50% at 80% 10%, rgba(213, 179, 92, 0.15) 0%, transparent 60%),
+    radial-gradient(70% 60% at 20% 90%, rgba(197, 158, 80, 0.20) 0%, transparent 65%),
+    radial-gradient(50% 40% at 50% 100%, rgba(245, 230, 200, 0.18) 0%, transparent 55%),
+    linear-gradient(165deg, #1c1c1c 0%, #252318 45%, #2a2416 70%, #1a1a14 100%);
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.bank-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 85%, rgba(197,158,80,0.12) 0%, transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(213,179,92,0.08) 0%, transparent 35%),
+    linear-gradient(rgba(213, 179, 92, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(213, 179, 92, 0.03) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+  pointer-events: none;
+}
+
+.bank-divider {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--bank-line) 18%, var(--bank-line) 82%, transparent);
+}
+
+.bank-photo {
+  border-radius: 16px;
+  overflow: hidden;
+  outline: 1px solid rgba(16, 24, 40, 0.08);
+  outline-offset: -1px;
+}
+
+.bank-photo img {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bank-photo:hover img {
+  transform: scale(1.03);
+}
+
+.bank-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 18, 32, 0) 35%, rgba(11, 18, 32, 0.82) 100%);
+}
+
+.bank-focus:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(22, 78, 202, 0.35);
+}
+
+.bank-reveal {
+  animation: bank-reveal-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bank-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bank-card-lift,
+  .bank-btn,
+  .bank-photo img,
+  .bank-reveal {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   SCROLL REVEAL ANIMATION SYSTEM (Progressive Enhancement)
+   SSR/No-JS content stays visible (opacity: 1); only html.js-ready
+   applies initial reveal transform until IntersectionObserver fires.
+   ============================================================ */
+html.js-ready .scroll-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-ready .scroll-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.scroll-reveal-delay-1 { transition-delay: 0.1s; }
+.scroll-reveal-delay-2 { transition-delay: 0.2s; }
+.scroll-reveal-delay-3 { transition-delay: 0.3s; }
+.scroll-reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Stagger children */
+html.js-ready .scroll-reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-ready .scroll-reveal-stagger.is-visible > * { opacity: 1; transform: none; }
+html.js-ready .scroll-reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0s; }
+html.js-ready .scroll-reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 0.06s; }
+html.js-ready .scroll-reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 0.12s; }
+html.js-ready .scroll-reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 0.18s; }
+html.js-ready .scroll-reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 0.24s; }
+html.js-ready .scroll-reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 0.3s; }
+
+/* Right gutter clearance on 1024px–1419px viewports (e.g. 1280px laptop) so fixed Zalo/Hotline dock never overlaps right-edge cards */
+@media (min-width: 1024px) and (max-width: 1419px) {
+  main .max-w-7xl,
+  footer .max-w-7xl {
+    padding-right: 4.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .scroll-reveal,
+  .scroll-reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   DARK SECTION UTILITIES — for dark bg sections
+   ============================================================ */
+.dark-section {
+  background: linear-gradient(180deg, #1a1a1a 0%, #2f2f2f 100%);
+  color: #ffffff;
+}
+
+.dark-section-textured {
+  background:
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #1a1a1a 0%, #252525 100%);
+  color: #ffffff;
+}
+
+/* Golden text utilities */
+.text-gold { color: var(--cd-gold); }
+.text-gold-warm { color: var(--cd-gold-warm); }
+.text-gold-light { color: var(--cd-gold-light); }
+
+/* Golden border/underline accent */
+.gold-underline {
+  position: relative;
+  display: inline-block;
+}
+.gold-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cd-gold), var(--cd-gold-light));
+  border-radius: 2px;
+}
+
+/* Card hover with gold glow */
+.card-hover-gold {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-hover-gold:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(213, 179, 92, 0.15), 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Image hover zoom effect */
+.img-hover-zoom {
+  overflow: hidden;
+}
+.img-hover-zoom img {
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-hover-zoom:hover img {
+  transform: scale(1.06);
+}
+
+/* Golden kicker with gold bar — high-contrast deep bronze on light sections, bright gold on dark sections */
+.bank-kicker-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #8B5E00;
+}
+.bank-kicker-gold::before {
+  content: '';
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #C2342B 0%, #D4A843 100%);
+}
+
+#vi-sao-chon-446 .bank-kicker-gold,
+.dark-section .bank-kicker-gold,
+.bank-hero .bank-kicker-gold {
+  color: #FFE082;
+}
+#vi-sao-chon-446 .bank-kicker-gold::before,
+.dark-section .bank-kicker-gold::before,
+.bank-hero .bank-kicker-gold::before {
+  background: linear-gradient(180deg, #FFE082 0%, #D4A843 100%);
+}
+
+/* Floating golden coin decoration */
+@keyframes float-coin {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-8px) rotate(5deg); }
+  50% { transform: translateY(-3px) rotate(-3deg); }
+  75% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.floating-coin {
+  animation: float-coin 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-coin {
+    animation: none !important;
+  }
+}

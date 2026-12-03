@@ -1,0 +1,31 @@
+{
+  "name": "@webcamdo/api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cầm Đồ Thảo Ty — Core Lending API & Background EOD Worker (NestJS)",
+  "scripts": {
+    "dev": "nest start --watch --entryFile main.http",
+    "dev:worker": "nest start --watch --entryFile main.worker",
+    "build": "nest build",
+    "start:http": "node dist/main.http.js",
+    "start:worker": "node dist/main.worker.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@webcamdo/contracts": "workspace:*",
+    "@webcamdo/financial-engine": "workspace:*",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.0",
+    "@types/node": "^22.13.0",
+    "@webcamdo/config": "workspace:*",
+    "typescript": "^5.8.0"
+  }
+}

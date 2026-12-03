@@ -1,0 +1,171 @@
+# ==============================================================================
+# Cầm Đồ Thảo Ty — Production Docker Compose Stack
+# Khởi chạy: pnpm setup && docker compose up -d --build
+# ==============================================================================
+
+name: camdo-thaoty
+
+networks:
+  thaoty_net:
+    driver: bridge
+
+services:
+  api:
+    container_name: thaoty-api
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    environment:
+      NODE_ENV: production
+      API_BIND_HOST: "0.0.0.0"
+      API_HTTP_PORT: "4000"
+      TZ: Asia/Ho_Chi_Minh
+      JWT_STAFF_SECRET: "${JWT_STAFF_SECRET:?Chưa cấu hình JWT_STAFF_SECRET (chạy pnpm setup)}"
+      INTERNAL_PROXY_SECRET: "${INTERNAL_PROXY_SECRET:?Chưa cấu hình INTERNAL_PROXY_SECRET (chạy pnpm setup)}"
+      POS_STAFF_DEFAULT_PASSWORD: "${POS_STAFF_DEFAULT_PASSWORD:?Chưa cấu hình POS_STAFF_DEFAULT_PASSWORD (chạy pnpm setup)}"
+      PII_AES_ENCRYPTION_KEY: "${PII_AES_ENCRYPTION_KEY:?Chưa cấu hình PII_AES_ENCRYPTION_KEY (chạy pnpm setup)}"
+      PII_BLIND_INDEX_HMAC_KEY: "${PII_BLIND_INDEX_HMAC_KEY:?Chưa cấu hình PII_BLIND_INDEX_HMAC_KEY (chạy pnpm setup)}"
+      VIETQR_WEBHOOK_SECRET: "${VIETQR_WEBHOOK_SECRET:?Chưa cấu hình VIETQR_WEBHOOK_SECRET (chạy pnpm setup)}"
+      VIETQR_PAYMENTS_ENABLED: "${VIETQR_PAYMENTS_ENABLED:-false}"
+      VIETQR_BANK_BIN: "${VIETQR_BANK_BIN:-}"
+      VIETQR_ACCOUNT_NO: "${VIETQR_ACCOUNT_NO:-}"
+      VIETQR_ACCOUNT_NAME: "${VIETQR_ACCOUNT_NAME:-}"
+      CAMDO446_EMPTY_PROD_STORE: "${CAMDO446_EMPTY_PROD_STORE:-false}"
+      CORS_ALLOWED_ORIGINS: "${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:3001}"
+    expose:
+      - "4000"
+    volumes:
+      - ./apps/api/.data:/app/apps/api/.data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/api/v1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - thaoty_net
+    restart: unless-stopped
+
+  worker:
+    container_name: thaoty-worker
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    command: ["node", "apps/api/dist/main.worker.js"]
+    environment:
+      NODE_ENV: production
+      TZ: Asia/Ho_Chi_Minh
+      JWT_STAFF_SECRET: "${JWT_STAFF_SECRET:?Chưa cấu hình JWT_STAFF_SECRET}"
+      INTERNAL_PROXY_SECRET: "${INTERNAL_PROXY_SECRET:?Chưa cấu hình INTERNAL_PROXY_SECRET}"
+      POS_STAFF_DEFAULT_PASSWORD: "${POS_STAFF_DEFAULT_PASSWORD:?Chưa cấu hình POS_STAFF_DEFAULT_PASSWORD}"
+      PII_AES_ENCRYPTION_KEY: "${PII_AES_ENCRYPTION_KEY:?Chưa cấu hình PII_AES_ENCRYPTION_KEY}"
+      PII_BLIND_INDEX_HMAC_KEY: "${PII_BLIND_INDEX_HMAC_KEY:?Chưa cấu hình PII_BLIND_INDEX_HMAC_KEY}"
+      VIETQR_WEBHOOK_SECRET: "${VIETQR_WEBHOOK_SECRET:?Chưa cấu hình VIETQR_WEBHOOK_SECRET}"
+    volumes:
+      - ./apps/api/.data:/app/apps/api/.data
+    depends_on:
+      api:
+        condition: service_healthy
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 384m
+    networks:
+      - thaoty_net
+    restart: unless-stopped
+
+  web-portal:
+    container_name: thaoty-portal
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        APP_NAME: web-portal
+        NEXT_PUBLIC_SITE_URL: "${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}"
+        NEXT_PUBLIC_GTM_ID: "${NEXT_PUBLIC_GTM_ID:-}"
+        NEXT_PUBLIC_GA4_ID: "${NEXT_PUBLIC_GA4_ID:-}"
+        NEXT_PUBLIC_GOOGLE_ADS_ID: "${NEXT_PUBLIC_GOOGLE_ADS_ID:-}"
+        NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL: "${NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL:-}"
+        NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL: "${NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL:-}"
+        NEXT_PUBLIC_GOOGLE_ADS_ZALO_LABEL: "${NEXT_PUBLIC_GOOGLE_ADS_ZALO_LABEL:-}"
+        NEXT_PUBLIC_META_PIXEL_ID: "${NEXT_PUBLIC_META_PIXEL_ID:-}"
+        NEXT_PUBLIC_TIKTOK_PIXEL_ID: "${NEXT_PUBLIC_TIKTOK_PIXEL_ID:-}"
+        NEXT_PUBLIC_ZALO_PIXEL_ID: "${NEXT_PUBLIC_ZALO_PIXEL_ID:-}"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      TRUST_REVERSE_PROXY_HEADERS: "${TRUST_REVERSE_PROXY_HEADERS:-false}"
+      INTERNAL_PROXY_SECRET: "${INTERNAL_PROXY_SECRET:?Chưa cấu hình INTERNAL_PROXY_SECRET}"
+      INTERNAL_API_ORIGIN: "http://api:4000"
+      INTERNAL_API_URL: "http://api:4000/api/v1"
+      NEXT_PUBLIC_GTM_ID: "${NEXT_PUBLIC_GTM_ID:-}"
+      NEXT_PUBLIC_GA4_ID: "${NEXT_PUBLIC_GA4_ID:-}"
+      NEXT_PUBLIC_GOOGLE_ADS_ID: "${NEXT_PUBLIC_GOOGLE_ADS_ID:-}"
+      NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL: "${NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL:-}"
+      NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL: "${NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL:-}"
+      NEXT_PUBLIC_GOOGLE_ADS_ZALO_LABEL: "${NEXT_PUBLIC_GOOGLE_ADS_ZALO_LABEL:-}"
+      NEXT_PUBLIC_META_PIXEL_ID: "${NEXT_PUBLIC_META_PIXEL_ID:-}"
+      NEXT_PUBLIC_TIKTOK_PIXEL_ID: "${NEXT_PUBLIC_TIKTOK_PIXEL_ID:-}"
+      NEXT_PUBLIC_ZALO_PIXEL_ID: "${NEXT_PUBLIC_ZALO_PIXEL_ID:-}"
+    ports:
+      - "${WEB_PORTAL_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - thaoty_net
+    restart: unless-stopped
+
+  web-pos:
+    container_name: thaoty-pos
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        APP_NAME: web-pos
+        NEXT_PUBLIC_PORTAL_URL: "${NEXT_PUBLIC_PORTAL_URL:-http://localhost:3000}"
+    environment:
+      NODE_ENV: production
+      PORT: "3001"
+      HOSTNAME: "0.0.0.0"
+      TRUST_REVERSE_PROXY_HEADERS: "${TRUST_REVERSE_PROXY_HEADERS:-false}"
+      ALLOW_INSECURE_HTTP_COOKIE: "${ALLOW_INSECURE_HTTP_COOKIE:-true}"
+      INTERNAL_PROXY_SECRET: "${INTERNAL_PROXY_SECRET:?Chưa cấu hình INTERNAL_PROXY_SECRET}"
+      INTERNAL_API_ORIGIN: "http://api:4000"
+      INTERNAL_API_URL: "http://api:4000/api/v1"
+      NEXT_PUBLIC_PORTAL_URL: "${NEXT_PUBLIC_PORTAL_URL:-http://localhost:3000}"
+      JWT_STAFF_SECRET: "${JWT_STAFF_SECRET:?Chưa cấu hình JWT_STAFF_SECRET}"
+    ports:
+      - "${WEB_POS_PORT:-3001}:3001"
+    depends_on:
+      api:
+        condition: service_healthy
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/login"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - thaoty_net
+    restart: unless-stopped

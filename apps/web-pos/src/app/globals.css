@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+:root {
+  --pos-sidebar-bg: #ffffff;
+  --pos-sidebar-border: #e2e8f0;
+  --pos-header-bg: #ffffff;
+  --pos-brand-navy: #0f3d91;
+  --pos-brand-cobalt: #164eca;
+  --pos-cta-vermilion: #d9381e;
+  --pos-cta-vermilion-hover: #b82912;
+  --pos-sla-amber: #b45309;
+  --pos-canvas-bg: #f6f8fc;
+  --pos-surface-bg: #ffffff;
+  --pos-border-strong: #cbd5e1;
+  --pos-ink-primary: #0f172a;
+  --pos-ink-secondary: #334155;
+  --pos-ink-muted: #475569;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    font-family: var(--font-sans), 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background-color: var(--pos-canvas-bg);
+    color: var(--pos-ink-primary);
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: var(--font-sans), 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    background-color: var(--pos-canvas-bg);
+    color: var(--pos-ink-primary);
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-sans), 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  img {
+    outline: 1px solid rgba(15, 23, 42, 0.08);
+    outline-offset: -1px;
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem 1rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Enforce tabular numerals everywhere counters, SLA clocks, VND figures, or tables appear */
+.tabular-nums,
+.vnd-num,
+table,
+td,
+th,
+code,
+kbd,
+input[type="number"],
+input[data-numeric="true"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile workstation controls with explicit property transitions */
+.pos-btn {
+  transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+  transition-duration: 140ms;
+  transition-timing-function: ease-out;
+}
+
+.pos-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.pos-input {
+  transition-property: border-color, box-shadow, background-color;
+  transition-duration: 140ms;
+  transition-timing-function: ease-out;
+}
+
+.pos-input:focus-visible {
+  outline: none;
+  border-color: var(--pos-brand-cobalt);
+  box-shadow: 0 0 0 3px rgba(22, 78, 202, 0.14);
+}
+
+/* Print optimization for Mẫu 446/HĐCC Pawn Contract, QR Seal Slip, and Mẫu ĐK13 ANTT Police Book */
+@media print {
+  html {
+    font-size: 16px !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-size: 10.5pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .print-surface {
+    box-shadow: none !important;
+    border-color: #000000 !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 12px 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  /* Legal-print hardening: keep table grid visible on laser printers,
+     repeat table headers across pages, never split rows or signature blocks, and
+     guarantee 0 clipped columns at 794px A4 width. */
+  .print-surface thead {
+    display: table-header-group !important;
+  }
+
+  .print-surface th,
+  .print-surface td {
+    border-color: #000000 !important;
+  }
+
+  .print-surface tr,
+  .print-no-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .dk13-print-table {
+    table-layout: fixed !important;
+    width: 100% !important;
+    font-size: 10.5pt !important;
+  }
+
+  .dk13-print-table th,
+  .dk13-print-table td {
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+    padding: 4px 4px !important;
+  }
+
+  .dk13-print-table td.dk13-vnd-cell {
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+}
+
+/* ============================================================
+   BANK MODERN DESIGN SYSTEM — POS additions
+   Cầm Đồ Thảo Ty — Hệ thống POS & ERP
+   ============================================================ */
+:root {
+  --bank-navy: #0f3d91;
+  --bank-navy-deep: #0b2559;
+  --bank-navy-ink: #101a3e;
+  --bank-cobalt: #164eca;
+  --bank-sky: #2e90fa;
+  --bank-red: #d9381e;
+  --bank-gold: #f5a623;
+  --bank-canvas: #f5f7fb;
+  --bank-tint: #eef3fc;
+  --bank-line: #e3e9f2;
+  --bank-line-strong: #c9d4e5;
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 20px -10px rgba(16, 24, 40, 0.12);
+  --shadow-lift: 0 2px 4px rgba(16, 24, 40, 0.05), 0 14px 32px -12px rgba(15, 61, 145, 0.2);
+  --shadow-btn: 0 1px 2px rgba(11, 37, 89, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-pop: 0 4px 8px -4px rgba(16, 24, 40, 0.1), 0 24px 56px -16px rgba(16, 24, 40, 0.24);
+}
+
+.bank-card {
+  background: #ffffff;
+  border: 1px solid var(--bank-line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.bank-panel {
+  background: #ffffff;
+  border: 1px solid var(--bank-line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+.bank-tint-sq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--bank-tint);
+  color: var(--bank-navy);
+  flex-shrink: 0;
+}
+
+.bank-tint-sq.is-red {
+  background: rgba(217, 56, 30, 0.1);
+  color: #b82912;
+}
+
+.bank-tint-sq.is-sky {
+  background: rgba(46, 144, 250, 0.12);
+  color: #1570cd;
+}
+
+.bank-tint-sq.is-gold {
+  background: rgba(245, 166, 35, 0.14);
+  color: #a16207;
+}
+
+.bank-stat {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--bank-navy-ink);
+  line-height: 1.1;
+}
+
+.bank-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bank-navy);
+}
+
+.bank-kicker::before {
+  content: '';
+  width: 3px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--bank-navy);
+}
+
+.bank-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out;
+}
+
+.bank-btn:active:not(:disabled) {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-xs);
+}
+
+.bank-btn-primary {
+  background: linear-gradient(180deg, var(--bank-cobalt) 0%, var(--bank-navy) 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-btn);
+}
+
+.bank-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.bank-btn-accent {
+  background: linear-gradient(180deg, #c93018 0%, #a6220d 100%);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(166, 34, 13, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.bank-btn-accent:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.bank-btn-ghost {
+  background: #ffffff;
+  border: 1px solid var(--bank-line-strong);
+  color: var(--bank-navy-ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.bank-btn-ghost:hover:not(:disabled) {
+  border-color: var(--bank-cobalt);
+  color: var(--bank-navy);
+}
+
+.bank-row-hover {
+  transition: background-color 140ms ease-out;
+}
+
+.bank-row-hover:hover {
+  background-color: #f8faff;
+}
+
+.bank-focus:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(22, 78, 202, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bank-btn,
+  .bank-row-hover {
+    transition: none !important;
+  }
+}

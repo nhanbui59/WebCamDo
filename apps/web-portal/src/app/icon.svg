@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="#1a1a1a" stroke="#D5B35C" stroke-width="1.5" />
+  <text
+    x="16"
+    y="21"
+    text-anchor="middle"
+    fill="#FFE082"
+    font-size="13"
+    font-weight="800"
+    font-family="system-ui, -apple-system, sans-serif"
+  >
+    TT
+  </text>
+</svg>

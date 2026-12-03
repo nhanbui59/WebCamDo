@@ -1,0 +1,22 @@
+{
+  "name": "cam-do-thao-ty",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cầm Đồ Thảo Ty — Website Khách Hàng, Hệ thống POS Quầy Giao Dịch & Core API",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup-env.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "turbo run build",
+    "start": "node scripts/start.mjs",
+    "typecheck": "turbo run typecheck",
+    "test:finance": "pnpm --filter @webcamdo/financial-engine test"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.0"
+  }
+}

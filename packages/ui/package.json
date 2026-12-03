@@ -1,0 +1,22 @@
+{
+  "name": "@webcamdo/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared UI design tokens, VND formatters, and local SVG QR rendering for Cầm Đồ Thảo Ty",
+  "exports": {
+    ".": "./src/index.ts",
+    "./portal": "./src/portal/index.ts",
+    "./pos": "./src/pos/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@webcamdo/contracts": "workspace:*",
+    "@webcamdo/financial-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@webcamdo/config": "workspace:*"
+  }
+}

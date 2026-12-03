@@ -1,0 +1,7 @@
+{
+  "name": "@webcamdo/config",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared TypeScript configurations for Cầm Đồ Thảo Ty",
+  "files": ["tsconfig"]
+}

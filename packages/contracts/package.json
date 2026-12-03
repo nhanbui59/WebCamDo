@@ -1,0 +1,28 @@
+{
+  "name": "@webcamdo/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared brand constants, domain enums, API DTO contracts, and standardized schemas between POS, Portal, and API",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@webcamdo/financial-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@webcamdo/config": "workspace:*"
+  }
+}
